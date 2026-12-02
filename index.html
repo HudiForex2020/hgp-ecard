@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
+  <title>HGP Systems &amp; Automation — Digital E-Name Card</title>
+  <meta name="description" content="HGP Systems & Automation — Smart Systems & Industrial Automation Solutions." />
+  <meta name="theme-color" content="#070e1d" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Plus Jakarta Sans, Inter & Playfair Display -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,500&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', '-apple-system', 'sans-serif'],
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+          },
+          colors: {
+            outerNavy: '#070e1d',
+            cardNavy: '#0f1b33',
+            videoNavy: '#0a1326',
+            goldMain: '#d4af37',
+            goldBright: '#f5d77f',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    body {
+      font-family: 'Plus Jakarta Sans', 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: #070e1d;
+      color: #ffffff;
+      overflow-x: hidden;
+    }
+
+    /* Deep dark navy backdrop with subtle metallic gold ambient glow */
+    .luxury-bg {
+      background:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.14) 0%, transparent 48%),
+        radial-gradient(circle at 85% 95%, rgba(30, 64, 175, 0.12) 0%, transparent 45%),
+        linear-gradient(180deg, #070e1d 0%, #0b1529 100%);
+    }
+
+    /* Elevated executive card container */
+    .executive-card {
+      background: linear-gradient(180deg, #0f1b33 0%, #0b1426 100%);
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      box-shadow: 0 28px 64px -16px rgba(0, 0, 0, 0.82), 0 0 0 1px rgba(255, 255, 255, 0.03) inset;
+    }
+
+    /* Metallic gold CTA button */
+    .btn-gold {
+      background: linear-gradient(135deg, #f5d77f 0%, #d4af37 52%, #b5891e 100%);
+      color: #070e1d;
+      box-shadow: 0 10px 26px -8px rgba(212, 175, 55, 0.48);
+    }
+    .btn-gold:hover {
+      background: linear-gradient(135deg, #fae49e 0%, #e0bc44 52%, #c99a26 100%);
+    }
+
+    /* Smooth fade + slide animation for top rotating banner */
+    .banner-item {
+      transition: opacity 0.42s cubic-bezier(0.22, 1, 0.36, 1), transform 0.42s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .banner-enter {
+      opacity: 0;
+      transform: translateY(8px);
+    }
+    .banner-active {
+      opacity: 1;
+      transform: translateY(0);
+    }
+    .banner-exit {
+      opacity: 0;
+      transform: translateY(-8px);
+    }
+
+    /* Sound active subtle gold pulse */
+    @keyframes pulseGoldRing {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.48); }
+      50% { box-shadow: 0 0 0 7px rgba(212, 175, 55, 0); }
+    }
+    .sound-active {
+      animation: pulseGoldRing 2s infinite;
+      border-color: rgba(245, 215, 127, 0.85) !important;
+    }
+
+    /* Metallic gold text gradient */
+    .text-gold-gradient {
+      background: linear-gradient(135deg, #fae49e 0%, #d4af37 55%, #b5891e 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+  </style>
+</head>
+
+<body class="luxury-bg min-h-screen flex flex-col items-center justify-start sm:justify-center sm:py-8 sm:px-4 antialiased selection:bg-[#d4af37] selection:text-[#070e1d]">
+
+  <!-- =========================================================
+       MAIN EXECUTIVE E-NAME CARD CONTAINER (Max-width 440px)
+       ========================================================= -->
+  <main class="w-full max-w-[440px] executive-card sm:rounded-3xl overflow-hidden relative">
+
+    <!-- =======================================================
+         1. TOP WINDOW ROTATING 5-POINT BANNER
+         ======================================================= -->
+    <header class="w-full bg-[#070e1d]/95 border-b border-[#d4af37]/30 px-4 py-3 text-center select-none">
+      <div class="relative h-6 flex items-center justify-center overflow-hidden">
+        <p
+          id="rotatingPointText"
+          class="banner-item banner-active text-xs sm:text-[13px] font-bold tracking-wide text-[#f5d77f] whitespace-nowrap truncate"
+        >
+          01 • System mudah difahami &amp; diakses.
+        </p>
+      </div>
+
+      <!-- Clickable Gold Progress Dots -->
+      <div id="bannerDots" class="mt-2 flex items-center justify-center gap-1.5" role="tablist" aria-label="5 Pilar Keunggulan HGP">
+        <button type="button" data-index="0" aria-label="Poin 1" class="dot h-1.5 w-5 rounded-full bg-[#f5d77f] transition-all duration-300 cursor-pointer"></button>
+        <button type="button" data-index="1" aria-label="Poin 2" class="dot h-1.5 w-1.5 rounded-full bg-[#d4af37]/35 hover:bg-[#d4af37]/70 transition-all duration-300 cursor-pointer"></button>
+        <button type="button" data-index="2" aria-label="Poin 3" class="dot h-1.5 w-1.5 rounded-full bg-[#d4af37]/35 hover:bg-[#d4af37]/70 transition-all duration-300 cursor-pointer"></button>
+        <button type="button" data-index="3" aria-label="Poin 4" class="dot h-1.5 w-1.5 rounded-full bg-[#d4af37]/35 hover:bg-[#d4af37]/70 transition-all duration-300 cursor-pointer"></button>
+        <button type="button" data-index="4" aria-label="Poin 5" class="dot h-1.5 w-1.5 rounded-full bg-[#d4af37]/35 hover:bg-[#d4af37]/70 transition-all duration-300 cursor-pointer"></button>
+      </div>
+    </header>
+
+    <!-- =======================================================
+         2. HERO VIDEO MURNI (16:9 — NO BLACK WINDOW IN PREVIEW)
+         ======================================================= -->
+    <section class="relative w-full aspect-video bg-[#0a1326] overflow-hidden select-none border-b border-[#d4af37]/25">
+
+      <!-- Pure HTML5 Video Element -->
+      <video
+        id="heroVideo"
+        autoplay
+        loop
+        muted
+        playsinline
+        preload="auto"
+        class="w-full h-full object-cover block"
+      >
+        <source src="./gemini_generated_video_10Sec_2.mp4" type="video/mp4" />
+        <source src="./gemini_generated_video_10Sec.mp4" type="video/mp4" />
+        <source src="./welcome-hgp.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Elegant HGP Standby Overlay (Shown ONLY if relative MP4 fails to load in sandbox preview) -->
+      <div
+        id="videoStandbyOverlay"
+        class="hidden absolute inset-0 z-10 flex flex-col items-center justify-center text-center px-6 bg-gradient-to-br from-[#070e1d] via-[#0f1b33] to-[#070e1d]"
+      >
+        <!-- Subtle gold geometric frame accent -->
+        <div class="w-16 h-16 rounded-2xl border border-[#d4af37]/50 bg-[#070e1d]/80 flex items-center justify-center shadow-lg shadow-black/40 mb-2.5">
+          <span class="font-serif text-xl font-bold tracking-widest text-gold-gradient">HGP</span>
+        </div>
+        <p class="text-[11px] uppercase tracking-[0.22em] text-[#f5d77f]/90 font-semibold">
+          Systems &amp; Automation
+        </p>
+        <p class="text-[11px] text-slate-400 mt-1 mb-3 max-w-[260px]">
+          Preview sandbox tidak menyimpan file lokal. Muat video asli Anda untuk melihat tampilan penuh:
+        </p>
+        <button
+          id="loadLocalVideoBtn"
+          type="button"
+          class="px-4 py-2 rounded-full btn-gold text-xs font-extrabold tracking-wide active:scale-95 transition-all flex items-center gap-1.5"
+        >
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.4" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-8l-4-4m0 0L8 8m4-4v12" />
+          </svg>
+          <span>Muat Video HGP (.mp4)</span>
+        </button>
+        <input id="localVideoInput" type="file" accept="video/mp4,video/*" class="hidden" />
+      </div>
+
+      <!-- Subtle bottom gradient for crisp control readability -->
+      <div class="absolute inset-x-0 bottom-0 h-16 bg-gradient-to-t from-[#070e1d]/85 to-transparent pointer-events-none z-10"></div>
+
+      <!-- BOTTOM-LEFT: Sound Toggle Pill (Master Salvage Style) -->
+      <button
+        id="soundToggleBtn"
+        type="button"
+        aria-label="Toggle Welcome Speech Audio"
+        class="absolute bottom-3 left-3 z-20 flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-[#070e1d]/85 hover:bg-[#070e1d] backdrop-blur-md border border-white/20 text-white text-xs font-semibold shadow-lg transition-all active:scale-95"
+      >
+        <span id="soundIcon" class="text-sm leading-none">🔇</span>
+        <span id="soundLabel">Sound Off</span>
+      </button>
+    </section>
+
+    <!-- =======================================================
+         3. COMPANY PROFILE HEADER (PURE COMPANY E-CARD)
+         ======================================================= -->
+    <section class="px-6 pt-6 pb-5 text-center">
+      <h1 class="text-2xl sm:text-[26px] font-extrabold tracking-tight text-white leading-tight">
+        HGP Systems &amp; Automation
+      </h1>
+
+      <p class="mt-1.5 text-[13px] sm:text-sm font-bold text-[#f5d77f] tracking-wide">
+        Smart Systems &amp; Industrial Automation Solutions
+      </p>
+
+      <p class="mt-2.5 text-xs sm:text-[13px] italic text-slate-300/90 leading-relaxed max-w-[350px] mx-auto">
+        "Accessible, Efficient, Flexible &amp; Built to Grow with Integrity"
+      </p>
+    </section>
+
+    <!-- =======================================================
+         4. STACKED FULL-WIDTH ACTION BUTTONS
+         ======================================================= -->
+    <section class="px-6 pb-5 space-y-3">
+
+      <!-- 1. SIMPAN KONTAK (Primary Metallic Gold Button) -->
+      <button
+        id="saveContactBtn"
+        type="button"
+        class="w-full py-3.5 px-5 rounded-xl btn-gold active:scale-[0.98] font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 transition-all"
+      >
+        <span>💾</span>
+        <span>SIMPAN KONTAK</span>
+      </button>
+
+      <!-- 2. KONSULTASI VIA WHATSAPP (Primary Emerald Green Button) -->
+      <a
+        id="whatsappBtn"
+        href="https://wa.me/6281290777965?text=Halo%20HGP%20Systems%20%26%20Automation%2C%20saya%20tertarik%20untuk%20berkonsultasi%20mengenai%20solusi%20sistem%20dan%20otomasi%20untuk%20bisnis%20kami."
+        target="_blank"
+        rel="noopener noreferrer"
+        class="w-full py-3.5 px-5 rounded-xl bg-emerald-500 hover:bg-emerald-400 active:scale-[0.98] text-white font-extrabold text-sm tracking-wide flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/25 transition-all"
+      >
+        <span>💬</span>
+        <span>KONSULTASI VIA WHATSAPP</span>
+      </a>
+
+      <!-- 3. KIRIM EMAIL (Executive Dark-Gold Outline -> 3-Option Modal) -->
+      <button
+        id="openEmailModalBtn"
+        type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-[#d4af37]/50 hover:border-[#f5d77f] active:scale-[0.98] text-white font-bold text-sm tracking-wide flex items-center justify-center gap-2 transition-all"
+      >
+        <span>✉️</span>
+        <span>KIRIM EMAIL</span>
+      </button>
+
+      <!-- 4. WEBSITE RESMI (Configurable in CONFIG.websiteUrl) -->
+      <button
+        id="websiteBtn"
+        type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-[#0a1326]/90 hover:bg-[#13223e] border border-slate-700/80 hover:border-[#d4af37]/60 active:scale-[0.98] text-white font-bold text-sm tracking-wide flex items-center justify-between transition-all"
+      >
+        <span class="flex items-center gap-2">
+          <span>🌐</span>
+          <span>WEBSITE RESMI</span>
+        </span>
+        <span id="websiteBadge" class="px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f5d77f] text-[10px] font-bold uppercase tracking-wider">
+          Segera Hadir
+        </span>
+      </button>
+
+      <!-- 5. TIKTOK OFFICIAL (Configurable in CONFIG.tiktokUrl) -->
+      <button
+        id="tiktokBtn"
+        type="button"
+        class="w-full py-3.5 px-5 rounded-xl bg-[#0a1326]/90 hover:bg-[#13223e] border border-slate-700/80 hover:border-[#d4af37]/60 active:scale-[0.98] text-white font-bold text-sm tracking-wide flex items-center justify-between transition-all"
+      >
+        <span class="flex items-center gap-2">
+          <span>🎵</span>
+          <span>TIKTOK OFFICIAL</span>
+        </span>
+        <span id="tiktokBadge" class="px-2.5 py-0.5 rounded-full bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f5d77f] text-[10px] font-bold uppercase tracking-wider">
+          Segera Hadir
+        </span>
+      </button>
+    </section>
+
+    <!-- =======================================================
+         5. ELEGANT 5-PILLAR EXECUTIVE SECTION
+         ======================================================= -->
+    <section class="px-6 pb-5">
+      <div class="rounded-2xl bg-[#0a1326]/90 border border-[#d4af37]/25 p-4">
+        <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-800/90">
+          <h2 class="text-[11px] font-extrabold uppercase tracking-[0.18em] text-[#f5d77f]">
+            5 Pilar Keunggulan HGP
+          </h2>
+          <span class="text-[10px] text-slate-400 font-medium">Core Values</span>
+        </div>
+
+        <ul class="space-y-2.5 text-xs text-slate-200">
+          <li class="flex items-start gap-2.5">
+            <span class="font-mono text-[11px] font-bold text-[#f5d77f] bg-[#d4af37]/15 border border-[#d4af37]/30 px-1.5 py-0.5 rounded-md shrink-0">01</span>
+            <span class="leading-snug pt-0.5">System mudah difahami &amp; diakses.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="font-mono text-[11px] font-bold text-[#f5d77f] bg-[#d4af37]/15 border border-[#d4af37]/30 px-1.5 py-0.5 rounded-md shrink-0">02</span>
+            <span class="leading-snug pt-0.5">Murah &amp; effisien.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="font-mono text-[11px] font-bold text-[#f5d77f] bg-[#d4af37]/15 border border-[#d4af37]/30 px-1.5 py-0.5 rounded-md shrink-0">03</span>
+            <span class="leading-snug pt-0.5">Flexible bisa disesuaikan dengan kebutuhan.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="font-mono text-[11px] font-bold text-[#f5d77f] bg-[#d4af37]/15 border border-[#d4af37]/30 px-1.5 py-0.5 rounded-md shrink-0">04</span>
+            <span class="leading-snug pt-0.5">System bisa terus dipakai &amp; dikembangkan.</span>
+          </li>
+          <li class="flex items-start gap-2.5">
+            <span class="font-mono text-[11px] font-bold text-[#f5d77f] bg-[#d4af37]/15 border border-[#d4af37]/30 px-1.5 py-0.5 rounded-md shrink-0">05</span>
+            <span class="leading-snug pt-0.5">Profesional &amp; berintegritas tinggi.</span>
+          </li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- =======================================================
+         6. FOOTER UTILITIES (Bagikan Kartu, QR Code & Copyright)
+         ======================================================= -->
+    <footer class="px-6 pt-1 pb-7">
+      <div class="grid grid-cols-2 gap-3 mb-5">
+        <button
+          id="openShareModalBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-slate-700/80 hover:border-[#d4af37]/60 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-[#f5d77f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+          </svg>
+          <span>Bagikan Kartu</span>
+        </button>
+
+        <button
+          id="openQrModalBtn"
+          type="button"
+          class="py-2.5 px-3 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-slate-700/80 hover:border-[#d4af37]/60 text-slate-200 text-xs font-semibold flex items-center justify-center gap-2 transition-all active:scale-95"
+        >
+          <svg class="w-4 h-4 text-[#f5d77f]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 4v1m6 11h2m-6 0h-2v4m0-11v3m0 0h.01M12 12h4.01M16 20h4M4 12h4m12 0h.01M5 8h2a1 1 0 001-1V5a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1zm12 0h2a1 1 0 001-1V5a1 1 0 00-1-1h-2a1 1 0 00-1 1v2a1 1 0 001 1zM5 20h2a1 1 0 001-1v-2a1 1 0 00-1-1H5a1 1 0 00-1 1v2a1 1 0 001 1z" />
+          </svg>
+          <span>QR Code</span>
+        </button>
+      </div>
+
+      <div class="text-center border-t border-slate-800/90 pt-4">
+        <p class="text-[11px] text-slate-400 font-medium tracking-wide">
+          &copy; 2026 HGP Systems &amp; Automation. All Rights Reserved.
+        </p>
+      </div>
+    </footer>
+  </main>
+
+  <!-- =========================================================
+       MODAL 1: RELIABLE 3-OPTION EMAIL MODAL
+       ========================================================= -->
+  <div id="emailModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[420px] bg-[#0f1b33] border-t sm:border border-[#d4af37]/35 rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl relative">
+      <button id="closeEmailModal" type="button" aria-label="Tutup" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg">
+        ✕
+      </button>
+
+      <div class="mb-4">
+        <h3 class="text-base font-bold text-white">Kirim Email ke HGP</h3>
+        <p class="text-xs text-[#f5d77f] font-medium mt-0.5">hudigunawanpw@gmail.com</p>
+      </div>
+
+      <div class="space-y-2.5">
+        <!-- Option 1: Buka Aplikasi Email -->
+        <a
+          id="emailAppLink"
+          href="#"
+          class="w-full py-3 px-4 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-slate-700 hover:border-[#d4af37]/60 text-white text-xs font-semibold flex items-center gap-3 transition-all"
+        >
+          <span class="w-8 h-8 rounded-lg bg-[#d4af37]/15 text-[#f5d77f] flex items-center justify-center shrink-0">
+            ✉️
+          </span>
+          <div class="text-left">
+            <div class="font-bold text-white">Buka Aplikasi Email</div>
+            <div class="text-[11px] text-slate-400">Mail, Outlook, atau aplikasi email bawaan</div>
+          </div>
+        </a>
+
+        <!-- Option 2: Buka Gmail Web -->
+        <a
+          id="gmailWebLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-4 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-slate-700 hover:border-[#d4af37]/60 text-white text-xs font-semibold flex items-center gap-3 transition-all"
+        >
+          <span class="w-8 h-8 rounded-lg bg-red-500/15 text-red-400 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+            </svg>
+          </span>
+          <div class="text-left">
+            <div class="font-bold text-white">Buka Gmail Web</div>
+            <div class="text-[11px] text-slate-400">Langsung buka halaman tulis pesan di Gmail</div>
+          </div>
+        </a>
+
+        <!-- Option 3: Salin Alamat Email -->
+        <button
+          id="copyEmailBtn"
+          type="button"
+          class="w-full py-3 px-4 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-slate-700 hover:border-[#d4af37]/60 text-white text-xs font-semibold flex items-center gap-3 transition-all"
+        >
+          <span class="w-8 h-8 rounded-lg bg-slate-700/60 text-slate-200 flex items-center justify-center shrink-0">
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+          </span>
+          <div class="text-left">
+            <div class="font-bold text-white">Salin Alamat Email</div>
+            <div class="text-[11px] text-slate-400">Salin hudigunawanpw@gmail.com ke clipboard</div>
+          </div>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 2: SHARE CARD MODAL (REAL SHAREABLE LINK)
+       ========================================================= -->
+  <div id="shareModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-end sm:items-center justify-center p-0 sm:p-4">
+    <div class="w-full max-w-[420px] bg-[#0f1b33] border-t sm:border border-[#d4af37]/35 rounded-t-3xl sm:rounded-2xl p-6 shadow-2xl relative">
+      <button id="closeShareModal" type="button" aria-label="Tutup" class="absolute top-4 right-4 text-slate-400 hover:text-white p-1.5 rounded-lg">
+        ✕
+      </button>
+
+      <div class="mb-4">
+        <h3 class="text-base font-bold text-white">Bagikan Kartu Nama Digital</h3>
+        <p class="text-xs text-[#f5d77f] font-medium mt-0.5">HGP Systems &amp; Automation</p>
+      </div>
+
+      <!-- Read-only Shareable URL + Copy Button -->
+      <div class="flex items-center gap-2 mb-4">
+        <input
+          id="shareUrlInput"
+          type="text"
+          readonly
+          value="https://hudi-digital-profiles.vercel.app/hgp/"
+          class="flex-1 bg-[#070e1d] border border-slate-700 rounded-xl px-3 py-2.5 text-xs text-slate-200 font-mono focus:outline-none focus:border-[#d4af37]"
+        />
+        <button
+          id="copyShareUrlBtn"
+          type="button"
+          class="px-3.5 py-2.5 rounded-xl btn-gold text-xs font-extrabold whitespace-nowrap active:scale-95 transition-all"
+        >
+          Salin Link
+        </button>
+      </div>
+
+      <div class="space-y-2.5">
+        <!-- Bagikan ke WhatsApp -->
+        <a
+          id="shareWhatsappLink"
+          href="#"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="w-full py-3 px-4 rounded-xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-emerald-300 text-xs font-bold flex items-center justify-center gap-2 transition-all"
+        >
+          <span>💬</span>
+          <span>Bagikan ke WhatsApp</span>
+        </a>
+
+        <!-- Bagikan via Email -->
+        <a
+          id="shareEmailLink"
+          href="#"
+          class="w-full py-3 px-4 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-slate-700 hover:border-[#d4af37]/60 text-white text-xs font-bold flex items-center justify-center gap-2 transition-all"
+        >
+          <span>✉️</span>
+          <span>Bagikan via Email</span>
+        </a>
+
+        <!-- Bagikan Lainnya (Native Web Share API if supported) -->
+        <button
+          id="nativeShareBtn"
+          type="button"
+          class="hidden w-full py-3 px-4 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-[#d4af37]/40 text-[#f5d77f] text-xs font-bold flex items-center justify-center gap-2 transition-all"
+        >
+          <span>📤</span>
+          <span>Bagikan Lainnya</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       MODAL 3: SCANNABLE QR CODE MODAL
+       ========================================================= -->
+  <div id="qrModal" class="hidden fixed inset-0 z-50 bg-black/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-xs bg-[#0f1b33] border border-[#d4af37]/35 rounded-2xl p-6 text-center shadow-2xl relative">
+      <button id="closeQrModal" type="button" aria-label="Tutup" class="absolute top-3 right-3 text-slate-400 hover:text-white p-1.5 rounded-lg">
+        ✕
+      </button>
+      <h3 class="text-base font-bold text-white mb-1">QR Code E-Name Card</h3>
+      <p class="text-xs text-[#f5d77f] mb-4">HGP Systems &amp; Automation</p>
+      <div class="bg-white p-3.5 rounded-xl inline-block shadow-inner">
+        <img
+          id="qrCodeImg"
+          src=""
+          alt="QR Code HGP Systems & Automation"
+          class="w-48 h-48 block"
+        />
+      </div>
+      <p id="qrUrlCaption" class="text-[10px] text-slate-400 font-mono mt-3 mb-4 break-all"></p>
+      <div class="flex gap-2">
+        <button
+          id="copyLinkFromQrBtn"
+          type="button"
+          class="flex-1 py-2.5 px-3 rounded-xl btn-gold text-xs font-extrabold transition-all active:scale-95"
+        >
+          Salin Link
+        </button>
+        <button
+          id="closeQrBtnBottom"
+          type="button"
+          class="py-2.5 px-4 rounded-xl bg-[#0a1326] hover:bg-[#13223e] border border-slate-700 text-slate-300 text-xs font-semibold transition-all active:scale-95"
+        >
+          Tutup
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================
+       TOAST NOTIFICATION
+       ========================================================= -->
+  <div
+    id="toast"
+    class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 px-4 py-2.5 rounded-xl bg-[#070e1d]/95 border border-[#d4af37]/55 text-white text-xs font-medium shadow-2xl opacity-0 pointer-events-none transition-all duration-300 max-w-[90vw] text-center"
+  ></div>
+
+  <!-- =========================================================
+       APPLICATION LOGIC
+       ========================================================= -->
+  <script>
+    /**
+     * =========================================================
+     * CENTRAL CONFIGURATION (Edit URLs here before deploying)
+     * =========================================================
+     */
+    const CONFIG = {
+      companyName: 'HGP Systems & Automation',
+      subtitle: 'Smart Systems & Industrial Automation Solutions',
+      phone: '+6281290777965',
+      email: 'hudigunawanpw@gmail.com',
+      emailSubject: 'Konsultasi Solusi Sistem & Otomasi — HGP Systems & Automation',
+      emailBody:
+        'Halo HGP Systems & Automation,\n\nSaya tertarik untuk berdiskusi mengenai solusi sistem dan otomasi bisnis yang sesuai dengan kebutuhan perusahaan kami.\n\nTerima kasih.',
+      // Default production URL used for Share, QR Code & vCard
+      shareUrl: 'https://hudi-digital-profiles.vercel.app/hgp/',
+      // Fill these when live — buttons will automatically open the link
+      websiteUrl: '', // e.g., 'https://hgpsystems.com'
+      tiktokUrl: '',  // e.g., 'https://www.tiktok.com/@hgpsystems'
+    };
+
+    /**
+     * Returns real production https:// URL if hosted live;
+     * otherwise safely falls back to CONFIG.shareUrl (never about:srcdoc / blob / sandbox).
+     */
+    function getShareUrl() {
+      try {
+        const href = window.location.href || '';
+        const isProductionHttps =
+          href.startsWith('https://') &&
+          !href.includes('googleusercontent') &&
+          !href.includes('webcontainer') &&
+          !href.includes('localhost') &&
+          !href.includes('127.0.0.1');
+        return isProductionHttps ? href : CONFIG.shareUrl;
+      } catch (_) {
+        return CONFIG.shareUrl;
+      }
+    }
+
+    /**
+     * =========================================================
+     * 1. TOP WINDOW ROTATING 5-POINT BANNER (3.5s + Clickable)
+     * =========================================================
+     */
+    const CORE_POINTS = [
+      '01 • System mudah difahami & diakses.',
+      '02 • Murah & effisien.',
+      '03 • Flexible bisa disesuaikan dengan kebutuhan.',
+      '04 • System bisa terus dipakai & dikembangkan.',
+      '05 • Profesional & berintegritas tinggi.',
+    ];
+
+    let currentPointIdx = 0;
+    let bannerTimer = null;
+    const pointTextEl = document.getElementById('rotatingPointText');
+    const dotEls = document.querySelectorAll('#bannerDots .dot');
+
+    function updateBannerDots(activeIndex) {
+      dotEls.forEach((dot, idx) => {
+        if (idx === activeIndex) {
+          dot.classList.remove('w-1.5', 'bg-[#d4af37]/35');
+          dot.classList.add('w-5', 'bg-[#f5d77f]');
+        } else {
+          dot.classList.remove('w-5', 'bg-[#f5d77f]');
+          dot.classList.add('w-1.5', 'bg-[#d4af37]/35');
+        }
+      });
+    }
+
+    function showBannerPoint(targetIndex) {
+      pointTextEl.classList.remove('banner-active');
+      pointTextEl.classList.add('banner-exit');
+
+      setTimeout(() => {
+        currentPointIdx = targetIndex;
+        pointTextEl.textContent = CORE_POINTS[currentPointIdx];
+        updateBannerDots(currentPointIdx);
+
+        pointTextEl.classList.remove('banner-exit');
+        pointTextEl.classList.add('banner-enter');
+
+        requestAnimationFrame(() => {
+          requestAnimationFrame(() => {
+            pointTextEl.classList.remove('banner-enter');
+            pointTextEl.classList.add('banner-active');
+          });
+        });
+      }, 340);
+    }
+
+    function startBannerRotation() {
+      clearInterval(bannerTimer);
+      bannerTimer = setInterval(() => {
+        const nextIdx = (currentPointIdx + 1) % CORE_POINTS.length;
+        showBannerPoint(nextIdx);
+      }, 3500);
+    }
+
+    dotEls.forEach((dot) => {
+      dot.addEventListener('click', () => {
+        const idx = Number(dot.getAttribute('data-index'));
+        if (!Number.isNaN(idx) && idx !== currentPointIdx) {
+          showBannerPoint(idx);
+          startBannerRotation();
+        }
+      });
+    });
+
+    startBannerRotation();
+
+    /**
+     * =========================================================
+     * 2. HERO VIDEO LOADER & SANDBOX PREVIEW STANDBY DETECTOR
+     * =========================================================
+     */
+    const heroVideo = document.getElementById('heroVideo');
+    const videoStandbyOverlay = document.getElementById('videoStandbyOverlay');
+    const loadLocalVideoBtn = document.getElementById('loadLocalVideoBtn');
+    const localVideoInput = document.getElementById('localVideoInput');
+
+    let videoLoadedSuccessfully = false;
+    let sourceErrorCount = 0;
+    const videoSources = heroVideo.querySelectorAll('source');
+
+    function onVideoReady() {
+      videoLoadedSuccessfully = true;
+      videoStandbyOverlay.classList.add('hidden');
+      heroVideo.play().catch(() => {});
+    }
+
+    function showStandbyIfUnloaded() {
+      if (!videoLoadedSuccessfully && heroVideo.readyState < 2) {
+        videoStandbyOverlay.classList.remove('hidden');
+      }
+    }
+
+    heroVideo.addEventListener('loadeddata', onVideoReady);
+    heroVideo.addEventListener('canplay', onVideoReady);
+
+    // Detect if all relative <source> elements 404 (common in preview sandboxes)
+    videoSources.forEach((srcEl) => {
+      srcEl.addEventListener('error', () => {
+        sourceErrorCount++;
+        if (sourceErrorCount >= videoSources.length) {
+          showStandbyIfUnloaded();
+        }
+      });
+    });
+
+    // Safety fallback timer so preview never stays black
+    setTimeout(showStandbyIfUnloaded, 1400);
+
+    // Allow user to load their local gemini_generated_video_10Sec_2.mp4 right in preview
+    loadLocalVideoBtn.addEventListener('click', () => {
+      localVideoInput.click();
+    });
+
+    localVideoInput.addEventListener('change', (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      const objectUrl = URL.createObjectURL(file);
+      heroVideo.src = objectUrl;
+      heroVideo.load();
+      heroVideo.play().then(() => {
+        onVideoReady();
+        showToast('Video HGP berhasil dimuat.');
+      }).catch(() => {
+        onVideoReady();
+      });
+    });
+
+    /**
+     * =========================================================
+     * 3. TOAST & CLIPBOARD HELPERS
+     * =========================================================
+     */
+    let toastTimer = null;
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      toast.textContent = message;
+      toast.classList.remove('opacity-0', 'pointer-events-none');
+      toast.classList.add('opacity-100');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.add('opacity-0', 'pointer-events-none');
+        toast.classList.remove('opacity-100');
+      }, 3200);
+    }
+
+    function copyTextToClipboard(text, successMsg) {
+      const tempInput = document.createElement('textarea');
+      tempInput.value = text;
+      tempInput.style.position = 'fixed';
+      tempInput.style.opacity = '0';
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        showToast(successMsg);
+      } catch (_) {
+        showToast('Gagal menyalin teks.');
+      }
+      document.body.removeChild(tempInput);
+    }
+
+    /**
+     * =========================================================
+     * 4. WELCOME SPEECH — DEEP AUTHORITATIVE MALE CEO VOICE
+     *    (ZERO SUBTITLE TEXT — CLEAN VIDEO)
+     * =========================================================
+     */
+    const CEO_SPEECH_SEGMENTS = [
+      {
+        lang: 'id-ID',
+        text: 'Selamat datang di HGP Systems and Automation. Kami menghadirkan sistem otomasi yang mudah dipahami, efisien, fleksibel sesuai kebutuhan bisnis Anda, serta dirancang untuk terus berkembang bersama integritas profesional.',
+      },
+      {
+        lang: 'en-US',
+        text: 'Welcome to HGP Systems and Automation. Smart, reliable, and scalable automation solutions, built with integrity to elevate your business.',
+      },
+    ];
+
+    let isSoundOn = false;
+    let activeAudio = null;
+    let cachedVoices = [];
+
+    function loadVoices() {
+      if ('speechSynthesis' in window) {
+        cachedVoices = window.speechSynthesis.getVoices();
+      }
+    }
+    loadVoices();
+    if ('speechSynthesis' in window && window.speechSynthesis.onvoiceschanged !== undefined) {
+      window.speechSynthesis.onvoiceschanged = loadVoices;
+    }
+
+    /**
+     * Strictly excludes female voices and prioritizes deep, authoritative male voices.
+     */
+    function selectDeepMaleCeoVoice(langCode) {
+      if (!cachedVoices.length) loadVoices();
+      const isIndo = langCode.toLowerCase().startsWith('id');
+
+      const femaleExclude = [
+        'gadis', 'damayanti', 'google bahasa indonesia', 'zira', 'samantha',
+        'victoria', 'karen', 'tessa', 'female', 'siti', 'ayu', 'melina',
+        'aria', 'jenny', 'sonia', 'natasha', 'hazel', 'susan', 'moira', 'fiona',
+      ];
+
+      const malePriority = [
+        'microsoft ardi', 'ardi', 'microsoft george', 'microsoft guy',
+        'microsoft ryan', 'microsoft david', 'daniel', 'arthur', 'oliver',
+        'alex', 'google uk english male', 'male',
+      ];
+
+      const langPrefix = isIndo ? 'id' : 'en';
+      const langVoices = cachedVoices.filter((v) => v.lang.toLowerCase().startsWith(langPrefix));
+
+      // 1. Check strict male priority within target language
+      for (const keyword of malePriority) {
+        const match = langVoices.find((v) => v.name.toLowerCase().includes(keyword));
+        if (match) return match;
+      }
+
+      // 2. Fallback to any non-female voice in target language
+      const nonFemaleInLang = langVoices.find(
+        (v) => !femaleExclude.some((f) => v.name.toLowerCase().includes(f))
+      );
+      if (nonFemaleInLang) return nonFemaleInLang;
+
+      // 3. Cross-language deep male fallback (better a deep male voice than a female voice)
+      for (const keyword of malePriority) {
+        const match = cachedVoices.find((v) => v.name.toLowerCase().includes(keyword));
+        if (match) return match;
+      }
+
+      return langVoices[0] || null;
+    }
+
+    function updateSoundButtonUI(playing) {
+      const btn = document.getElementById('soundToggleBtn');
+      const icon = document.getElementById('soundIcon');
+      const label = document.getElementById('soundLabel');
+
+      if (playing) {
+        icon.textContent = '🔊';
+        label.textContent = 'Sound On';
+        btn.classList.add('sound-active');
+      } else {
+        icon.textContent = '🔇';
+        label.textContent = 'Sound Off';
+        btn.classList.remove('sound-active');
+      }
+    }
+
+    function stopWelcomeSpeech() {
+      isSoundOn = false;
+      if (activeAudio) {
+        activeAudio.pause();
+        activeAudio.currentTime = 0;
+        activeAudio = null;
+      }
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      // Keep video muted when sound is off
+      heroVideo.muted = true;
+      updateSoundButtonUI(false);
+    }
+
+    async function checkAudioFileExists(url) {
+      try {
+        const res = await fetch(url, { method: 'HEAD' });
+        return res.ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    async function startWelcomeSpeech() {
+      isSoundOn = true;
+      updateSoundButtonUI(true);
+
+      // Keep background video audio very soft so the CEO voice is crystal clear
+      if (videoLoadedSuccessfully) {
+        heroVideo.muted = false;
+        heroVideo.volume = 0.12;
+        heroVideo.play().catch(() => {});
+      }
+
+      // Priority 1: Local studio CEO voiceover MP3 if deployed
+      const studioCandidates = ['./welcome-ceo.mp3', './welcome-hgp.mp3', './welcome-bilingual.mp3'];
+      for (const mp3Url of studioCandidates) {
+        if (!isSoundOn) return;
+        const exists = await checkAudioFileExists(mp3Url);
+        if (exists && isSoundOn) {
+          activeAudio = new Audio(mp3Url);
+          activeAudio.volume = 1.0;
+          activeAudio.onended = () => stopWelcomeSpeech();
+          activeAudio.onerror = () => stopWelcomeSpeech();
+          try {
+            await activeAudio.play();
+            return;
+          } catch (_) {
+            activeAudio = null;
+          }
+        }
+      }
+
+      // Priority 2: Deep Baritone Adult Male CEO Web Speech API (Audio Only)
+      if (!('speechSynthesis' in window)) {
+        showToast('Browser Anda tidak mendukung fitur suara otomatis.');
+        stopWelcomeSpeech();
+        return;
+      }
+
+      window.speechSynthesis.cancel();
+
+      let segIndex = 0;
+      function speakNextSegment() {
+        if (!isSoundOn || segIndex >= CEO_SPEECH_SEGMENTS.length) {
+          stopWelcomeSpeech();
+          return;
+        }
+
+        const seg = CEO_SPEECH_SEGMENTS[segIndex];
+        const utterance = new SpeechSynthesisUtterance(seg.text);
+        utterance.lang = seg.lang;
+
+        const ceoVoice = selectDeepMaleCeoVoice(seg.lang);
+        if (ceoVoice) utterance.voice = ceoVoice;
+
+        // Deep, heavy, authoritative baritone CEO cadence
+        utterance.pitch = 0.52;
+        utterance.rate = 0.84;
+        utterance.volume = 1.0;
+
+        utterance.onend = () => {
+          segIndex++;
+          speakNextSegment();
+        };
+        utterance.onerror = () => stopWelcomeSpeech();
+
+        window.speechSynthesis.speak(utterance);
+      }
+
+      speakNextSegment();
+    }
+
+    document.getElementById('soundToggleBtn').addEventListener('click', () => {
+      if (isSoundOn) stopWelcomeSpeech();
+      else startWelcomeSpeech();
+    });
+
+    /**
+     * =========================================================
+     * 5. VCARD (.VCF) GENERATOR — SIMPAN KONTAK
+     * =========================================================
+     */
+    document.getElementById('saveContactBtn').addEventListener('click', () => {
+      const shareUrl = getShareUrl();
+      const vcard = [
+        'BEGIN:VCARD',
+        'VERSION:3.0',
+        `FN:${CONFIG.companyName}`,
+        `ORG:${CONFIG.companyName}`,
+        `TITLE:${CONFIG.subtitle}`,
+        `TEL;TYPE=CELL,VOICE,WHATSAPP:${CONFIG.phone}`,
+        `EMAIL;TYPE=WORK,INTERNET:${CONFIG.email}`,
+        `URL:${shareUrl}`,
+        'END:VCARD',
+      ].join('\r\n');
+
+      const blob = new Blob([vcard], { type: 'text/vcard;charset=utf-8' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'HGP_Systems_Automation.vcf';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+
+      showToast('Kontak HGP Systems & Automation berhasil disimpan (.vcf).');
+    });
+
+    /**
+     * =========================================================
+     * 6. RELIABLE 3-OPTION EMAIL MODAL
+     * =========================================================
+     */
+    const emailModal = document.getElementById('emailModal');
+    const encodedSubject = encodeURIComponent(CONFIG.emailSubject);
+    const encodedBody = encodeURIComponent(CONFIG.emailBody);
+
+    document.getElementById('emailAppLink').href =
+      `mailto:${CONFIG.email}?subject=${encodedSubject}&body=${encodedBody}`;
+    document.getElementById('gmailWebLink').href =
+      `https://mail.google.com/mail/?view=cm&fs=1&to=${encodeURIComponent(CONFIG.email)}&su=${encodedSubject}&body=${encodedBody}`;
+
+    document.getElementById('openEmailModalBtn').addEventListener('click', () => {
+      emailModal.classList.remove('hidden');
+    });
+    document.getElementById('closeEmailModal').addEventListener('click', () => {
+      emailModal.classList.add('hidden');
+    });
+    emailModal.addEventListener('click', (e) => {
+      if (e.target === emailModal) emailModal.classList.add('hidden');
+    });
+
+    document.getElementById('copyEmailBtn').addEventListener('click', () => {
+      copyTextToClipboard(CONFIG.email, 'Alamat email hudigunawanpw@gmail.com disalin!');
+      emailModal.classList.add('hidden');
+    });
+
+    /**
+     * =========================================================
+     * 7. WEBSITE & TIKTOK BUTTONS (Auto-activates when URL is set)
+     * =========================================================
+     */
+    if (CONFIG.websiteUrl) document.getElementById('websiteBadge').classList.add('hidden');
+    if (CONFIG.tiktokUrl) document.getElementById('tiktokBadge').classList.add('hidden');
+
+    document.getElementById('websiteBtn').addEventListener('click', () => {
+      if (CONFIG.websiteUrl) window.open(CONFIG.websiteUrl, '_blank', 'noopener,noreferrer');
+      else showToast('Website resmi HGP Systems & Automation akan segera hadir.');
+    });
+
+    document.getElementById('tiktokBtn').addEventListener('click', () => {
+      if (CONFIG.tiktokUrl) window.open(CONFIG.tiktokUrl, '_blank', 'noopener,noreferrer');
+      else showToast('Akun TikTok resmi HGP Systems & Automation akan segera hadir.');
+    });
+
+    /**
+     * =========================================================
+     * 8. FIXED "BAGIKAN KARTU" MODAL (REAL SHAREABLE LINK)
+     * =========================================================
+     */
+    const shareModal = document.getElementById('shareModal');
+    const shareUrlInput = document.getElementById('shareUrlInput');
+    const shareWhatsappLink = document.getElementById('shareWhatsappLink');
+    const shareEmailLink = document.getElementById('shareEmailLink');
+    const nativeShareBtn = document.getElementById('nativeShareBtn');
+
+    function populateShareModal() {
+      const url = getShareUrl();
+      shareUrlInput.value = url;
+
+      const waMessage = `Halo, berikut Kartu Nama Digital resmi dari ${CONFIG.companyName} — ${CONFIG.subtitle}:\n${url}`;
+      shareWhatsappLink.href = `https://wa.me/?text=${encodeURIComponent(waMessage)}`;
+
+      const mailSubj = `Kartu Nama Digital — ${CONFIG.companyName}`;
+      const mailBody = `Halo,\n\nSilakan akses Kartu Nama Digital resmi ${CONFIG.companyName} melalui tautan berikut:\n${url}\n\nTerima kasih.`;
+      shareEmailLink.href = `mailto:?subject=${encodeURIComponent(mailSubj)}&body=${encodeURIComponent(mailBody)}`;
+
+      if (navigator.share) {
+        nativeShareBtn.classList.remove('hidden');
+      }
+    }
+
+    document.getElementById('openShareModalBtn').addEventListener('click', () => {
+      populateShareModal();
+      shareModal.classList.remove('hidden');
+    });
+    document.getElementById('closeShareModal').addEventListener('click', () => {
+      shareModal.classList.add('hidden');
+    });
+    shareModal.addEventListener('click', (e) => {
+      if (e.target === shareModal) shareModal.classList.add('hidden');
+    });
+
+    document.getElementById('copyShareUrlBtn').addEventListener('click', () => {
+      copyTextToClipboard(getShareUrl(), 'Tautan kartu nama berhasil disalin!');
+    });
+
+    nativeShareBtn.addEventListener('click', async () => {
+      try {
+        await navigator.share({
+          title: CONFIG.companyName,
+          text: `Kartu Nama Digital — ${CONFIG.companyName}`,
+          url: getShareUrl(),
+        });
+      } catch (_) {}
+    });
+
+    /**
+     * =========================================================
+     * 9. FIXED QR CODE MODAL (REAL SHAREABLE LINK)
+     * =========================================================
+     */
+    const qrModal = document.getElementById('qrModal');
+    const qrCodeImg = document.getElementById('qrCodeImg');
+    const qrUrlCaption = document.getElementById('qrUrlCaption');
+
+    document.getElementById('openQrModalBtn').addEventListener('click', () => {
+      const url = getShareUrl();
+      qrCodeImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=240x240&margin=6&data=${encodeURIComponent(url)}`;
+      qrUrlCaption.textContent = url;
+      qrModal.classList.remove('hidden');
+    });
+
+    document.getElementById('closeQrModal').addEventListener('click', () => qrModal.classList.add('hidden'));
+    document.getElementById('closeQrBtnBottom').addEventListener('click', () => qrModal.classList.add('hidden'));
+    qrModal.addEventListener('click', (e) => {
+      if (e.target === qrModal) qrModal.classList.add('hidden');
+    });
+    document.getElementById('copyLinkFromQrBtn').addEventListener('click', () => {
+      copyTextToClipboard(getShareUrl(), 'Tautan kartu nama berhasil disalin!');
+    });
+  </script>
+</body>
+</html>
